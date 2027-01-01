@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+
+$scriptUrl = $block->getViewFileUrl('Infrangible_CheckoutCartPopupHyva::js/popup.js');
+?>
+<dialog class="cart-popup" data-cart-popup aria-labelledby="cart-popup-title">
+    <h2 id="cart-popup-title" class="cart-popup-title"><?= $escaper->escapeHtml(__('Added to Your Cart')) ?></h2>
+    <div class="cart-popup-content">
+        <img src="" alt="" data-cart-popup-image hidden>
+        <div>
+            <strong class="cart-popup-name" data-cart-popup-name></strong>
+            <div data-cart-popup-quantity="<?= $escaper->escapeHtmlAttr(__('Quantity in the cart: %1')) ?>"></div>
+            <div data-cart-popup-subtotal="<?= $escaper->escapeHtmlAttr(__('Cart Subtotal: %1')) ?>"></div>
+        </div>
+    </div>
+    <div class="cart-popup-actions">
+        <button type="button" class="btn btn-secondary" data-cart-popup-close><?=
+            $escaper->escapeHtml(__('Continue Shopping'))
+        ?></button>
+        <a class="btn btn-primary" href="<?= $escaper->escapeUrl($block->getUrl('checkout/cart')) ?>"><?=
+            $escaper->escapeHtml(__('Go to Cart'))
+        ?></a>
+    </div>
+</dialog>
+<script src="<?= $escaper->escapeUrl($scriptUrl) ?>"></script>

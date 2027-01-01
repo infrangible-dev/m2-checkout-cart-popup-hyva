@@ -1,0 +1,48 @@
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+.cart-popup {
+    background: #fff;
+    border-radius: 0.5rem;
+    margin: auto;
+    max-width: 500px;
+    padding: 0;
+    width: calc(100% - 2rem);
+}
+
+.cart-popup::backdrop {
+    background: rgb(0 0 0 / 50%);
+}
+
+.cart-popup-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 1.5rem 1.5rem 0;
+}
+
+.cart-popup-content {
+    align-items: center;
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.5rem;
+}
+
+.cart-popup-content [hidden] {
+    display: none;
+}
+
+.cart-popup-name {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.cart-popup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    justify-content: space-between;
+    padding: 0 1.5rem 1.5rem;
+}
