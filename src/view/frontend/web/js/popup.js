@@ -31,9 +31,12 @@
 
     const storageKey = 'infrangible-cart-popup',
         // longer requests are not expected, and a popup for an older one would be confusing
-        maximumAge = 60000;
+        maximumAge = 60000,
+        popup = document.querySelector('[data-cart-popup]');
 
-    let count = 0;
+    let count = 0,
+        added = null,
+        isPending = false;
 
     /**
      * Returns and removes the product that was added on the last page.
@@ -42,11 +45,11 @@
      */
     function takeAddedProduct() {
         try {
-            const added = JSON.parse(window.sessionStorage.getItem(storageKey));
+            const product = JSON.parse(window.sessionStorage.getItem(storageKey));
 
             window.sessionStorage.removeItem(storageKey);
 
-            return added && Date.now() - added.time < maximumAge ? added : null;
+            return product && Date.now() - product.time < maximumAge ? product : null;
         } catch (error) {
             // the storage is blocked or damaged
             return null;
@@ -66,11 +69,10 @@
     /**
      * Shows a text with a value in an element.
      *
-     * @param {HTMLElement} popup
      * @param {String} attribute the attribute with the text
      * @param {String} value
      */
-    function setText(popup, attribute, value) {
+    function setText(attribute, value) {
         const element = popup.querySelector('[' + attribute + ']');
 
         element.textContent = element.getAttribute(attribute).replace('%1', function () {
@@ -81,11 +83,10 @@
     /**
      * Opens the popup.
      *
-     * @param {HTMLDialogElement} popup
      * @param {CartItem} item
      * @param {CartData} cart
      */
-    function openPopup(popup, item, cart) {
+    function openPopup(item, cart) {
         const image = popup.querySelector('[data-cart-popup-image]'),
             itemImage = item['product_image'];
 
@@ -97,15 +98,13 @@
         }
 
         popup.querySelector('[data-cart-popup-name]').textContent = getText(item['product_name']);
-        setText(popup, 'data-cart-popup-quantity', String(item.qty));
-        setText(popup, 'data-cart-popup-subtotal', getText(cart.subtotal));
+        setText('data-cart-popup-quantity', String(item.qty));
+        setText('data-cart-popup-subtotal', getText(cart.subtotal));
         popup.showModal();
     }
 
-    const added = takeAddedProduct(),
-        popup = document.querySelector('[data-cart-popup]');
-
-    let isPending = added !== null && !document.body.classList.contains('checkout-cart-index');
+    added = takeAddedProduct();
+    isPending = added !== null && !document.body.classList.contains('checkout-cart-index');
 
     window.addEventListener('private-content-loaded', function (event) {
         const cart = event.detail.data.cart || {},
@@ -115,7 +114,7 @@
 
         // the number of pieces stays the same after an error
         if (isPending && items.length > 0 && count > added.count) {
-            openPopup(popup, items.find(function (item) {
+            openPopup(items.find(function (item) {
                 return String(item['product_id']) === added.productId;
             }) || items[0], cart);
         }
